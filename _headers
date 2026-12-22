@@ -1,0 +1,14 @@
+/*.ico
+  Content-Type: image/vnd.microsoft.icon
+
+/*.svg
+  Content-Type: image/svg+xml
+
+/*.json
+  Cache-Control: no-store
+
+/*.html
+  Cache-Control: no-cache, must-revalidate
+
+/*.js
+  Cache-Control: no-cache, must-revalidate
