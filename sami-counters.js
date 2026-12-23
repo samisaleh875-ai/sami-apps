@@ -31,6 +31,7 @@
       var v = (j.total != null ? j.total : (j.views != null ? j.views : null));
       var d = (j.dlTotal != null ? j.dlTotal : (j.downloads != null ? j.downloads : (j.dl != null ? j.dl : null)));
       if (v == null) return;
+      if (!v && !d) { wrap.style.display = 'none'; return; } /* مفيش أرقام حقيقية → مخفي، مفيش صفر كاذب */
       vEl.textContent = num(v);
       dEl.textContent = (d == null ? '—' : num(d));
       wrap.style.display = 'inline-block';
