@@ -28,7 +28,7 @@ jobs:
           python3 - <<'PYEOF'
           import glob, re, urllib.parse
           P = '/sami-apps'
-          NEW = 'https://samisaleh875-ai.github.iosami-apps'
+          NEW = 'https://samisaleh875-ai.github.io/sami-apps'
           OLD = 'https://sami-apps.pages.dev'
           n = 0
           for f in glob.glob('out/**/*', recursive=True):
