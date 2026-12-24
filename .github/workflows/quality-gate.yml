@@ -1,0 +1,36 @@
+name: quality-gate
+# بوابة الجودة الموحّدة — فحص الموقع بعد كل دفعة (تقارير فقط في البداية، مش بتمنع النشر)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: فحص الموقع (روابط مكسورة · ثيم · هيدر · طريق الرئيسية · تدرّجات)
+        run: python3 .github/scripts/sitecheck.py --json sitecheck.json || true
+      - name: ملخّص في الصفحة
+        if: always()
+        run: |
+          {
+            echo "### نتيجة بوابة الجودة"
+            python3 -c "
+          import json
+          try:
+              d = json.load(open('sitecheck.json'))
+          except Exception:
+              d = []
+              print('مفيش تقرير')
+          for r in d:
+              print('- **%s**: مشاكل %d · تحذيرات %d' % (r['site'], len(r['problems']), len(r['warnings'])))
+              for p in r['problems']:
+                  print('  - ✗ ' + p)
+              for w in r['warnings']:
+                  print('  - ! ' + w)
+          "
+          } >> "$GITHUB_STEP_SUMMARY"
