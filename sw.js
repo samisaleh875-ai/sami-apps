@@ -1,23 +1,16 @@
-/* service worker: طلبات التنقّل (HTML) network-first — التحديث بيظهر على طول، والكاش احتياطي أوفلاين */
-var V = 'site-v1';
+/* service worker بيلغي نفسه: التحديث يظهر على طول بدون كاش.
+   مفيش fetch handler خالص — بعد التفعيل بيمسح الكاشات ويسجّل إلغاء نفسه. */
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
-  e.waitUntil(self.clients.claim());
-});
-self.addEventListener('fetch', function (e) {
-  var req = e.request;
-  if (req.method !== 'GET') return;
-  var u = new URL(req.url);
-  if (u.origin !== location.origin) return;
-  if (req.mode === 'navigate') {
-    e.respondWith(
-      fetch(req, { cache: 'no-cache' }).then(function (r) {
-        var c = r.clone();
-        caches.open(V).then(function (x) { x.put(req, c); }).catch(function () {});
-        return r;
-      }).catch(function () {
-        return caches.match(req).then(function (m) { return m || caches.match('/'); });
-      })
-    );
-  }
+  e.waitUntil((async function () {
+    try {
+      var ks = await caches.keys();
+      await Promise.all(ks.map(function (k) { return caches.delete(k); }));
+    } catch (err) {}
+    try { await self.registration.unregister(); } catch (err) {}
+    try {
+      var cs = await self.clients.matchAll({ type: 'window' });
+      cs.forEach(function (c) { try { c.navigate(c.url); } catch (e) {} });
+    } catch (err) {}
+  })());
 });
