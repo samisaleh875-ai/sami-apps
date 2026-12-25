@@ -1,6 +1,8 @@
 name: refresh-counters
 # أرقام الفوتر بقت من ملف ثابت counters.json (قراءة بصفر طلبات على Worker).
 # الملف ده بيتحدّث من العامل مرة كل يوم، وبيتعمل كوميت بس لو الأرقام اتغيّرت.
+# بعد الكوميت بنشغّل نشر الموقع يدويًا، لأن الكوميت اللي بيتعمل بتوكن Actions
+# مش بيفعّل وركفلوهات تانية (قاعدة جيت هاب) — من غيرها الملف الجديد ما يوصلش للموقع.
 on:
   schedule:
     - cron: '17 3 * * *'
@@ -8,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   refresh:
@@ -46,3 +49,12 @@ jobs:
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m 'عدّاد: تحديث counters.json من العامل'
           git push
+      - name: تشغيل نشر الموقع بعد التحديث
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -s -o /dev/null -w 'dispatch %{http_code}\n' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/gh-pages.yml/dispatches" \
+            -d '{"ref":"main"}'
