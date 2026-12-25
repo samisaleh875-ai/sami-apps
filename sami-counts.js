@@ -37,7 +37,7 @@
     }).then(function(o){
       /* الزيارة بترجع القيمة قبل الزيادة، والتنزيلات بتتقرأ من نفس مفتاح الموقع */
       out.v=num(o,["real","views","total"]);
-      out.d=num(o,["downloads","dlTotal"]);
+      out.d=num(o,["installs","downloads","dlTotal"]);
       if(out.v===null&&out.d===null){hide();return;}
       var v=out.v===null?0:out.v, d=out.d===null?0:out.d;
       paint(v,d); save(v,d);
