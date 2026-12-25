@@ -1,0 +1,48 @@
+name: refresh-counters
+# أرقام الفوتر بقت من ملف ثابت counters.json (قراءة بصفر طلبات على Worker).
+# الملف ده بيتحدّث من العامل مرة كل يوم، وبيتعمل كوميت بس لو الأرقام اتغيّرت.
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: جلب الأرقام من العامل
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, datetime
+          SITE = 'sami-apps'
+          u = 'https://sami-counters.samisaleh875.workers.dev/api/count?site=' + SITE
+          req = urllib.request.Request(u, headers={'User-Agent': 'counters-refresh'})
+          d = json.loads(urllib.request.urlopen(req, timeout=30).read())
+          v = d.get('total')
+          if v is None:
+              v = d.get('views') or 0
+          dl = d.get('dlTotal')
+          if dl is None:
+              dl = d.get('downloads') or 0
+          out = {
+              'views': int(v),
+              'downloads': int(dl),
+              'updated': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+              'source': 'sami-counters worker',
+          }
+          with open('counters.json', 'w', encoding='utf-8') as f:
+              json.dump(out, f, ensure_ascii=False, indent=2)
+          print(out)
+          PY
+      - name: الحفظ لو الأرقام اتغيّرت
+        run: |
+          git config user.name 'counters-bot'
+          git config user.email 'counters-bot@users.noreply.github.com'
+          git add counters.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m 'عدّاد: تحديث counters.json من العامل'
+          git push
