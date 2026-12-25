@@ -10,7 +10,7 @@
   var BOT = /bot|crawl|spider|headless|puppeteer|playwright|selenium|phantom|lighthouse|pagespeed|pingdom|uptime|curl|wget|python|axios|node-fetch|go-http|okhttp|preview|facebookexternalhit|slackbot|telegrambot/i;
   var internal = /[?&](internal|me|owner)=1/.test(location.search) || navigator.webdriver;
   function day() { try { return new Date(Date.now() + 7200000).toISOString().slice(0, 10); } catch (e) { return ''; } }
-  function num(n) { try { return Number(n || 0).toLocaleString('en-US'); } catch (e) { return String(n); } }
+  function num(n) { try { return Number(n || 0).toLocaleString('ar-EG'); } catch (e) { return String(n).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[+c]; }); } }
   var wrap = document.createElement('span');
   wrap.className = 'sami-counts';
   wrap.style.cssText = 'display:none;font-size:13px;opacity:.85;margin:0 .35rem;white-space:nowrap';
