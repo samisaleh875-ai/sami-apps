@@ -34,6 +34,8 @@ jobs:
           for f in glob.glob('out/**/*', recursive=True):
               if not f.lower().endswith(('.html','.htm','.js','.css','.json','.webmanifest','.xml','.svg')):
                   continue
+              if f.rsplit('/', 1)[-1] in ('sami-counters.js', 'sami-counts.js'):
+                  continue  # ملفات العدّاد بتكلم الـworker بمسار مطلق — مش مسار موقع
               try:
                   s = open(f, encoding='utf-8').read()
               except Exception:
