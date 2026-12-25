@@ -30,7 +30,11 @@
   function run(){
     var c=cached(); if(c){paint(c.v,c.d);return;}
     var out={v:null,d:null};
-    get(V+"&hit=1&vid="+encodeURIComponent(vid())).then(function(){return get(V);}).then(function(o){
+    get(V+"&hit=1&vid="+encodeURIComponent(vid())+"&_="+Date.now()).then(function(o){
+      if(o && typeof o.views==="number") return o;
+      /* احتياطي: قراءة منفصلة بكاش-باستر لو النبضة مارجعتش أرقام */
+      return get(V+"&_="+Date.now());
+    }).then(function(o){
       /* الزيارة بترجع القيمة قبل الزيادة، والتنزيلات بتتقرأ من نفس مفتاح الموقع */
       out.v=num(o,["real","views","total"]);
       out.d=num(o,["downloads","dlTotal"]);
