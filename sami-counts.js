@@ -26,6 +26,7 @@
     if(!v){v="v"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);try{localStorage.setItem(K,v);}catch(e){}}
     return v;}
   function get(u){return fetch(u,{mode:"cors",cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
+  function pickD(o){ if(!o) return null; var a=[o.installs,o.downloads,o.dlTotal].filter(function(x){return typeof x==="number";}); return a.length?Math.max.apply(null,a):null; }
   function num(o,keys){if(!o)return null;for(var i=0;i<keys.length;i++)if(typeof o[keys[i]]==="number")return o[keys[i]];return null;}
   function run(){
     var c=cached(); if(c){paint(c.v,c.d);return;}
@@ -37,7 +38,7 @@
     }).then(function(o){
       /* الزيارة بترجع القيمة قبل الزيادة، والتنزيلات بتتقرأ من نفس مفتاح الموقع */
       out.v=num(o,["real","views","total"]);
-      out.d=num(o,["installs","downloads","dlTotal"]);
+      out.d=pickD(o);
       if(out.v===null&&out.d===null){hide();return;}
       var v=out.v===null?0:out.v, d=out.d===null?0:out.d;
       paint(v,d); save(v,d);
