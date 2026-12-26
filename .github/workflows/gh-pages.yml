@@ -24,7 +24,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p out
-          rsync -a ./ out/ --exclude '.git' --exclude '.github' --exclude 'out' --exclude '.wrangler' --exclude 'functions'
+          rsync -a ./ out/ --exclude '.git' --exclude '.github' --exclude 'out' --exclude '.wrangler' --exclude 'functions' --exclude '*.md'
           python3 - <<'PYEOF'
           import glob, re, urllib.parse
           P = '/sami-apps'
