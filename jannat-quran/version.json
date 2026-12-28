@@ -2,19 +2,19 @@
  "schema": 2,
  "app": "القرآن والقبلة",
  "package": "com.samisaleh.quranqibla",
- "versionCode": 83,
- "versionName": "1.3.34",
+ "versionCode": 85,
+ "versionName": "1.5.0-offline-alerts",
  "apk": "https://samisaleh875-ai.github.io/sami-apps/jannat-quran/app.apk",
- "bytes": 1389455,
- "sizeBytes": 1389455,
- "sha256": "3dfc2967aef8cc0033971570ff9b9c860fbc74ea7f2889893ca7b41dacfe7364",
+ "bytes": 9277150,
+ "sizeBytes": 9277150,
+ "sha256": "71cd41226f65cf4b65be0a51e6c5ccf45672848fbffcd71fdab3c79c608d4e09",
  "updated": "2026-12-28",
- "notes": "تحديث جوّه التطبيق",
+ "notes": "نسخة أوفلاين كاملة + تنبيهات صلاة نيتيف",
  "latest": {
-  "version": "1.3.34",
-  "versionCode": 83,
+  "version": "1.5.0-offline-alerts",
+  "versionCode": 85,
   "url": "https://samisaleh875-ai.github.io/sami-apps/jannat-quran/app.apk",
-  "bytes": 1389455,
-  "sha256": "3dfc2967aef8cc0033971570ff9b9c860fbc74ea7f2889893ca7b41dacfe7364"
+  "bytes": 9277150,
+  "sha256": "71cd41226f65cf4b65be0a51e6c5ccf45672848fbffcd71fdab3c79c608d4e09"
  }
 }
