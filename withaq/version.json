@@ -1,10 +1,20 @@
 {
- "versionCode": 3,
- "versionName": "1.2",
- "apk": "https://sami-apps.pages.dev/withaq/app.apk",
- "sha256": "a417202b60b3a424d837c49f8912e3bdd3923b2793564a0290ff94df6ca721b4",
+ "schema": 2,
+ "app": "وثاق",
  "package": "com.samisaleh.withaq",
- "sizeBytes": 16811,
- "notes": "",
- "publishedAt": "2026-12-21T19:40:29Z"
+ "versionCode": 4,
+ "versionName": "1.2",
+ "apk": "https://samisaleh875-ai.github.io/sami-apps/withaq/app.apk",
+ "bytes": 443643,
+ "sizeBytes": 443643,
+ "sha256": "93feaf047196c10a2898096c8641b9a3bab3575d07477bddbc754543eedf75b4",
+ "updated": "2026-12-28",
+ "notes": "تحديث جوّه التطبيق",
+ "latest": {
+  "version": "1.2",
+  "versionCode": 4,
+  "url": "https://samisaleh875-ai.github.io/sami-apps/withaq/app.apk",
+  "bytes": 443643,
+  "sha256": "93feaf047196c10a2898096c8641b9a3bab3575d07477bddbc754543eedf75b4"
+ }
 }

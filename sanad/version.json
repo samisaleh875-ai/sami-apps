@@ -1,10 +1,20 @@
 {
- "versionCode": 2,
- "versionName": "1.1",
- "apk": "https://sami-apps.pages.dev/sanad/app.apk",
- "sha256": "e6fa30dd3c57132d77668d75a6a200b2fad106911b00feab2a8b915b336e8855",
+ "schema": 2,
+ "app": "سند",
  "package": "com.samiapps.sanad",
- "sizeBytes": 16811,
- "notes": "",
- "publishedAt": "2026-12-21T19:40:23Z"
+ "versionCode": 3,
+ "versionName": "1.1",
+ "apk": "https://samisaleh875-ai.github.io/sami-apps/sanad/app.apk",
+ "bytes": 451835,
+ "sizeBytes": 451835,
+ "sha256": "b0bd18ae26f7f9299930eea5f4e40b6ad53a8cca739115c04459f68581138860",
+ "updated": "2026-12-28",
+ "notes": "تحديث جوّه التطبيق",
+ "latest": {
+  "version": "1.1",
+  "versionCode": 3,
+  "url": "https://samisaleh875-ai.github.io/sami-apps/sanad/app.apk",
+  "bytes": 451835,
+  "sha256": "b0bd18ae26f7f9299930eea5f4e40b6ad53a8cca739115c04459f68581138860"
+ }
 }

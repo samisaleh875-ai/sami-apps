@@ -1,10 +1,20 @@
 {
- "versionCode": 42,
- "versionName": "1.42",
- "apk": "https://sami-apps.pages.dev/miraj/app.apk",
- "sha256": "b38532bf311728ba82b223e0d83ab33a7594a79c5ca73d58086047af2f19798c",
+ "schema": 2,
+ "app": "معراج — مكتبة المعرفة",
  "package": "com.miraj.books",
- "sizeBytes": 16811,
- "notes": "",
- "publishedAt": "2026-12-21T19:33:41Z"
+ "versionCode": 41,
+ "versionName": "1.41",
+ "apk": "https://samisaleh875-ai.github.io/sami-apps/miraj/app.apk",
+ "bytes": 3394794,
+ "sizeBytes": 3394794,
+ "sha256": "e8de526dce4a134cc44cd4059b7bf778ee9188bcc5528b573aeb69ac6695a8d4",
+ "updated": "2026-12-28",
+ "notes": "المحدّث الداخلي محتاج بناء جديد",
+ "latest": {
+  "version": "1.41",
+  "versionCode": 41,
+  "url": "https://samisaleh875-ai.github.io/sami-apps/miraj/app.apk",
+  "bytes": 3394794,
+  "sha256": "e8de526dce4a134cc44cd4059b7bf778ee9188bcc5528b573aeb69ac6695a8d4"
+ }
 }

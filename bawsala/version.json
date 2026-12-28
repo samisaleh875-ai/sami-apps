@@ -1,10 +1,20 @@
 {
- "versionCode": 4,
- "versionName": "1.1",
- "apk": "https://sami-apps.pages.dev/bawsala/app.apk",
- "sha256": "835f08883dd5606e628bf37f1be712434b573a9d4b417ca64d5a9f650b4eef51",
+ "schema": 2,
+ "app": "بوصلة",
  "package": "dev.bawsala.tools",
- "sizeBytes": 16811,
- "notes": "",
- "publishedAt": "2026-12-21T19:40:33Z"
+ "versionCode": 5,
+ "versionName": "1.1",
+ "apk": "https://samisaleh875-ai.github.io/sami-apps/bawsala/app.apk",
+ "bytes": 451835,
+ "sizeBytes": 451835,
+ "sha256": "620a3abebdc1c88a6d601c4c40921de6bacfd04903d4ba61f6670befedf531b6",
+ "updated": "2026-12-28",
+ "notes": "تحديث جوّه التطبيق",
+ "latest": {
+  "version": "1.1",
+  "versionCode": 5,
+  "url": "https://samisaleh875-ai.github.io/sami-apps/bawsala/app.apk",
+  "bytes": 451835,
+  "sha256": "620a3abebdc1c88a6d601c4c40921de6bacfd04903d4ba61f6670befedf531b6"
+ }
 }

@@ -1,10 +1,20 @@
 {
- "versionCode": 3,
- "versionName": "1.1",
- "apk": "https://sami-apps.pages.dev/rawabti/app.apk",
- "sha256": "36934f02a4f26e76d44a6afd4e1426a47b0532ca2377d4e2811f2bdf41d9507e",
+ "schema": 2,
+ "app": "روابطي",
  "package": "com.samiapps.rawabti",
- "sizeBytes": 16811,
- "notes": "",
- "publishedAt": "2026-12-21T19:40:19Z"
+ "versionCode": 4,
+ "versionName": "1.1",
+ "apk": "https://samisaleh875-ai.github.io/sami-apps/rawabti/app.apk",
+ "bytes": 464123,
+ "sizeBytes": 464123,
+ "sha256": "6561715e0182c6337689eeb28d8528c4f89425762d0e0934be991e54eab0c7eb",
+ "updated": "2026-12-28",
+ "notes": "تحديث جوّه التطبيق",
+ "latest": {
+  "version": "1.1",
+  "versionCode": 4,
+  "url": "https://samisaleh875-ai.github.io/sami-apps/rawabti/app.apk",
+  "bytes": 464123,
+  "sha256": "6561715e0182c6337689eeb28d8528c4f89425762d0e0934be991e54eab0c7eb"
+ }
 }

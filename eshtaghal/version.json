@@ -1,10 +1,20 @@
 {
- "versionCode": 6,
- "versionName": "1.5",
- "apk": "https://sami-apps.pages.dev/eshtaghal/app.apk",
- "sha256": "4c53fd1d29ce2fd2a30966742e1253f6225d45330d11c90dea4fd4b6744bd1d9",
+ "schema": 2,
+ "app": "اشتغل من البيت",
  "package": "dev.pages.eshtaghalminelbait",
- "sizeBytes": 16811,
- "notes": "",
- "publishedAt": "2026-12-21T19:40:39Z"
+ "versionCode": 7,
+ "versionName": "1.5",
+ "apk": "https://samisaleh875-ai.github.io/sami-apps/eshtaghal/app.apk",
+ "bytes": 451835,
+ "sizeBytes": 451835,
+ "sha256": "a2b6338e55588c4df22147439cd4ddc01168f3ea2aceb6f284c95254ce9d8410",
+ "updated": "2026-12-28",
+ "notes": "تحديث جوّه التطبيق",
+ "latest": {
+  "version": "1.5",
+  "versionCode": 7,
+  "url": "https://samisaleh875-ai.github.io/sami-apps/eshtaghal/app.apk",
+  "bytes": 451835,
+  "sha256": "a2b6338e55588c4df22147439cd4ddc01168f3ea2aceb6f284c95254ce9d8410"
+ }
 }
