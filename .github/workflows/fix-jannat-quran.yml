@@ -1,0 +1,28 @@
+name: fix-jannat-quran
+# إصلاح مصدر تطبيق جَنَّة القرءان في مجلد jannat-quran
+# الـAPK والـversion.json كانوا لتطبيق تاني (com.samisaleh.quranqibla)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: تنزيل الملفين الصح من الموقع
+        run: |
+          set -euo pipefail
+          curl -fsSL -o jannat-quran/app.apk https://samisaleh875-ai.github.io/app/jannat-alquran.apk
+          curl -fsSL -o jannat-quran/version.json https://samisaleh875-ai.github.io/app/jannat-version.json
+          test "$(stat -c%s jannat-quran/app.apk)" = "480703"
+          echo "dc7c91a00f8d18a2d18512dc2f0275fc20ddc8f941469483fd2aeedb528bb9dd  jannat-quran/app.apk" | sha256sum -c -
+          cat jannat-quran/version.json
+      - name: الكوميت
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "jannat-quran: الـAPK الصح (com.samisaleh.jannatalquran) + version.json من /app/"
+          git push
