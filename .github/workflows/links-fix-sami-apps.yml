@@ -1,0 +1,91 @@
+name: links-fix
+# One-shot: replace every old Cloudflare Pages domain with its live GitHub Pages path.
+on:
+  push:
+    paths:
+      - '.github/workflows/links-fix-*.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: rewrite old domains
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, pathlib
+          MAP = [
+            ('miraj-7ng.pages.dev', 'samisaleh875-ai.github.io/miraj'),
+            ('rawafed-dio.pages.dev', 'samisaleh875-ai.github.io/rawafed'),
+            ('rawabti.pages.dev', 'samisaleh875-ai.github.io/rawabti'),
+            ('bawsala-tools.pages.dev', 'samisaleh875-ai.github.io/bawsala-tools'),
+            ('mashro3ak.pages.dev', 'samisaleh875-ai.github.io/mashro3ak'),
+            ('sanad-c19.pages.dev', 'samisaleh875-ai.github.io/rawafed/sanad'),
+            ('eshtaghal-min-elbait.pages.dev', 'samisaleh875-ai.github.io/eshtaghal-min-elbait'),
+            ('withaq-ez4.pages.dev', 'samisaleh875-ai.github.io/withaq'),
+            ('sami-links.pages.dev', 'samisaleh875-ai.github.io/rawabti'),
+            ('sami-apps.pages.dev/', 'samisaleh875-ai.github.io/sami-apps/'),
+            ('sami-apps.pages.dev', 'samisaleh875-ai.github.io/apps/'),
+            ('mawso3at-alshatranj.pages.dev', 'samisaleh875-ai.github.io/shatranj'),
+          ]
+          EXT = {'.html', '.htm', '.js', '.json', '.xml', '.css', '.txt', '.webmanifest', '.svg', '.md'}
+          SKIP = {'.git', 'node_modules', '.deploy', 'patches', 'tree-live'}
+          def guarded(s, i, ln):
+              # never rewrite a URL whose own path is an API endpoint
+              after = s[i + ln: i + ln + 30]
+              return after.startswith('/api/') or after.startswith('/functions/')
+          files = changed = total = 0
+          for root, dirs, names in os.walk('.'):
+              dirs[:] = [d for d in dirs if d not in SKIP]
+              if root.startswith('./.github'):
+                  continue
+              for nm in names:
+                  p = pathlib.Path(root) / nm
+                  if p.suffix.lower() not in EXT:
+                      continue
+                  try:
+                      s = p.read_text(encoding='utf-8')
+                  except Exception:
+                      continue
+                  o = s
+                  for old, new in MAP:
+                      out, i = [], 0
+                      while True:
+                          j = s.find(old, i)
+                          if j < 0:
+                              out.append(s[i:])
+                              break
+                          out.append(s[i:j])
+                          if guarded(s, j, len(old)):
+                              out.append(old)
+                          else:
+                              out.append(new)
+                              total += 1
+                          i = j + len(old)
+                      s = ''.join(out)
+                  files += 1
+                  if s != o:
+                      p.write_text(s, encoding='utf-8')
+                      changed += 1
+          print('files scanned', files, '| files changed', changed, '| refs replaced', total)
+          PY
+      - name: commit, then remove this one-shot workflow
+        run: |
+          set -euo pipefail
+          git config user.name 'instinct-links'
+          git config user.email 'agent@instinct.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no content changes"
+          else
+            git commit -m 'links: old Cloudflare domains -> live GitHub Pages paths'
+            git push origin HEAD
+          fi
+          git rm -q .github/workflows/links-fix-*.yml || true
+          git commit -m 'chore: drop one-shot links workflow'
+          git push origin HEAD
+          echo "done"
